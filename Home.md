@@ -20,7 +20,27 @@ In your angular.json file, add the library's assets folder to the assets array:
 ]
 ```
 
+In your AppModule, make sure you are importing the `HttpClientModule`.
+
+```
+@NgModule({
+  declarations: [AppComponent],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+```
+
 In the component you want to use for starting the service, inject the service in the constructor, and start it (with the configuration or with defaults) in the ngOnInit (or another) method:
+
+```
+import { VersionCheckService } from 'ngx-version-check'
+```
 
 ```
 constructor(private versionCheckService: VersionCheckService) {}
