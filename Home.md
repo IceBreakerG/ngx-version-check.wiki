@@ -26,13 +26,23 @@ In the component you want to use for starting the service, inject the service in
 constructor(private versionCheckService: VersionCheckService) {}
 
 ngOnInit() {
-  this.versionCheckService.startVersionChecking({ frequency: 300000, notification: this.showNotification })
+  this.versionCheckService.startVersionChecking({
+    frequency: 300000,
+    notification: this.showNotification
+  })
 }
 
 showNotification() {
   // Handle how you want to display the notification to your users
+  // This method will be called by the service when a new version is available
 }
 ```
+
+You can also use the service to display the version and build hash in your application as well.  You can do this by making the service injection public, and using the following properties in your template:
+
+**Hash**: The build hash of the application.
+
+**Version**: The version number of the application.
 
 ### Available Methods
 **startVersionChecking()**: Starts the version check service interval with the specified configuration.
@@ -59,3 +69,7 @@ In order for the version check service to function, a post build script needs to
 ```
 
 Note: The name of your post build script should be whatever you're using to trigger the build (ie. If your build script was named `buildmyproject`, your post built script would be `postbuildmyproject`).
+
+## Current Limitations
+
+Currently, the version check service only supports displaying date version (ie. year.month.day).  There may be plans to change this in the future.  Don't worry though, the service uses the build hash to compare versions, not the date.
