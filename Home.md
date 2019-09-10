@@ -1,3 +1,61 @@
-Welcome to the ngx-version-check wiki!
+Welcome to the ngx-version-check wiki!  The ngx-version-check service is an injectable Angular 8+ service for monitoring and notifying users of a new application version.  The service exposes a boolean property (`NewVersionAvailable`) showing if a new version is available, or can accept a function to call to handle the actual notification.  The project was created as another resource for a new framework at work. Note: This service has a dependency on [moment.js](https://momentjs.com/).
 
-Usage Instructions coming soon.
+To install, use the command:
+
+`npm install --save ngx-version-check moment`
+
+## Usage Instructions
+
+In your angular.json file, add the library's assets folder to the assets array:
+
+```
+"assets": [
+  "src/favicon.ico",
+  "src/assets",
+  {
+    "glob": "**/*",
+    "input": "./node_modules/ngx-version-check/assets",
+    "output": "/"
+  }
+]
+```
+
+In the component you want to use for starting the service, inject the service in the constructor, and start it (with the configuration or with defaults) in the ngOnInit (or another) method:
+
+```
+constructor(private versionCheckService: VersionCheckService) {}
+
+ngOnInit() {
+  this.versionCheckService.startVersionChecking({ frequency: 300000, notification: this.showNotification })
+}
+
+showNotification() {
+  // Handle how you want to display the notification to your users
+}
+```
+
+### Available Methods
+**startVersionChecking()**: Starts the version check service interval with the specified configuration.
+
+**stopVersionChecking()**: Stops the version check service interval.
+
+### Configuration
+
+**frequency**: (Defaults to 1800000 [30mins]) The time (in milliseconds) to wait between checks.
+**notification**: (Optional) The method
+
+## Build Requirements
+
+In order for the version check service to function, a post build script needs to be run after compiling your angular application so that the correct values are available to the service.  The library's assets folder contains a file named `version.json` which is what will get read by the service.  In your main `package.json` file, you will need a script, prefixed with `post`, to trigger the post build script, followed by a parameter, which is just the name of your project:
+
+```
+{
+  "name": "consumer",
+  "scripts": {
+    "build": "ng build --prod",
+    "postbuild": "node ./node_modules/ngx-version-check/build/post-build.js consumer"
+  }
+}
+```
+
+Note: The name of your post build script should be whatever you're using to trigger the build (ie. If your build script was named `buildmyproject`, your post built script would be `postbuildmyproject`).
